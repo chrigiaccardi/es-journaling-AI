@@ -1,0 +1,23 @@
+{
+    "name": "christianerita/es-journaling-ai",
+    "description": "Esercitazione per AI journaling",
+    "autoload": {
+        "psr-4": {
+            "Christianerita\\EsJournalingAi\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Christian Giaccardi",
+            "email": "chrigiaccardi@gmail.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.36"
+        }
+    }
+}
