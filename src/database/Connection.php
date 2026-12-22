@@ -1,5 +1,5 @@
 <?php
-namespace Christianerita\EsJournalingAi\database;
+namespace EsJournalingAi\database;
 
 use PDO;
 

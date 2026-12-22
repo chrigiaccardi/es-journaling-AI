@@ -3,7 +3,7 @@
     "description": "Esercitazione per AI journaling",
     "autoload": {
         "psr-4": {
-            "Christianerita\\EsJournalingAi\\": "src/"
+            "EsJournalingAi\\": "src/"
         }
     },
     "authors": [

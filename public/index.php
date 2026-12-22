@@ -1,6 +1,8 @@
 <?php
 
-use Christianerita\EsJournalingAi\database\Connection;
+use EsJournalingAi\database\Connection;
+use EsJournalingAi\repositories\JournalRepository;
+use EsJournalingAi\services\JournalService;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -10,6 +12,13 @@ $connection = new Connection($db);
 
 $pdo = $connection->getConnection();
 
+$journalRepository = new JournalRepository($pdo);
+$journalService = new JournalService($journalRepository);
 
-echo "Hello World";
+$arrayjournal = $journalService->generateWeeklySummaryForUser(2, '2026-12-01', '2026-12-31');
 
+echo '<pre>';
+echo var_dump($arrayjournal);
+echo '</pre>';
+
+echo "Hello";
