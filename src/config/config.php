@@ -23,6 +23,6 @@ return [
         'port' => $_ENV['PORT']
     ],
     'ai' => [
-        'claude_api_key' => $_ENV['CLAUDE_API_KEY'],
+        'claudeApiKey' => $_ENV['CLAUDE_API_KEY'],
     ]
 ];

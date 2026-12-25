@@ -6,7 +6,10 @@ use EsJournalingAi\repositories\JournalRepository;
 use InvalidArgumentException;
 use Exception;
 
+use function PHPSTORM_META\map;
+
 class JournalService{
+    private const MAX_PROMPT_CHARS = 4000;
     public function __construct(readonly private JournalRepository $journal_repository){}
 
     private function validateDateRange(string $startDate, string $endDate) { 
@@ -38,10 +41,19 @@ class JournalService{
 
         $entries = $this->journal_repository->getUserEntriesInRange($userId, $startDate, $endDate);
 
+        $dailyBlocks = array_map(fn($entry) => "data: " . $entry['data'] . ",\ntesto: " . $entry['testo'] . ".\n", $entries);
+
+        
+        $joined = implode("\n\n---\n\n", $dailyBlocks);
+        if (mb_strlen($joined) > self::MAX_PROMPT_CHARS) {
+            $start = 0
+            $joinedCut = mb_substr($joined, $start, self::MAX_PROMPT_CHARS) . "\n\n[Contenuto troncato per lunghezza]";
+        }
+
         if(!$entries){
             throw new Exception("Nessun diario trovato per il periodo richiesto", 404);
         }
 
-        return $entries;
+        return $dailyBlocks;
     }
 }

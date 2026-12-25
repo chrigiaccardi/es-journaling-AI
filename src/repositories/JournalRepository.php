@@ -20,7 +20,7 @@ class JournalRepository{
 
         $stmt->bindValue(':userId', $userId, PDO::PARAM_INT);
         $stmt->bindValue(':startDate', $startDate, PDO::PARAM_STR);
-        $stmt->bindValue(':end_date', $endDate, PDO::PARAM_STR);
+        $stmt->bindValue(':endDate', $endDate, PDO::PARAM_STR);
 
         $stmt->execute();
 
