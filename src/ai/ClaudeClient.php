@@ -7,7 +7,7 @@ use Override;
 class ClaudeClient implements SummaryInterface{
     readonly private string $claudeApiKey;
 
-    private const string $MODEL_AI = 'claude-sonnet-5-5';
+    private const string MODEL_AI = 'claude-sonnet-5-5';
 
     public function __construct(string $claudeApiKey){
         $this->claudeApiKey = $claudeApiKey;

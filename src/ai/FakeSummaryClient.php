@@ -5,7 +5,12 @@ namespace EsJournalingAi\ai;
 class FakeSummaryClient implements SummaryInterface{
 
     function summaryEntries(string $systemPrompt, string $user): string {
-        $caratteri = mb_strlen($user);
-        return sprintf("Ho ricevuto %d caratteri", $caratteri);
+        $caratteriUser = mb_strlen($user);
+        $caratteriSystem = mb_strlen($systemPrompt);
+        $testo = <<<"EOT"
+        Ho ricevuto $caratteriSystem caratteri per il prompt di sistema e $caratteriUser per il prompt user.
+        EOT;
+
+        return $testo;
     }
 }

@@ -1,7 +1,9 @@
 <?php
 
 use EsJournalingAi\ai\FakeSummaryClient;
+use EsJournalingAi\controllers\JournalController;
 use EsJournalingAi\database\Connection;
+use EsJournalingAi\helpers\Helpers;
 use EsJournalingAi\repositories\JournalRepository;
 use EsJournalingAi\services\JournalService;
 
@@ -14,16 +16,15 @@ $connection = new Connection($config);
 $pdo = $connection->getConnection();
 
 $journalRepository = new JournalRepository($pdo);
-$journalService = new JournalService($journalRepository);
+$fakeSummaryClient = new FakeSummaryClient();
+$journalService = new JournalService($journalRepository, $fakeSummaryClient);
+$helpers = new Helpers();
+$journalController = new JournalController($journalService, $helpers);
 
-$dailyBlock = $journalService->generateWeeklySummaryForUser(2, '2026-12-01', '2026-12-31');
-
-$finto = new FakeSummaryClient();
-$risposta = $finto->summaryEntries("Hola", "Christian Giaccardi");
-
+$summaryWeekly = $journalController->weeklySummary();
 
 echo '<pre>';
-echo print_r($dailyBlock);
+echo $summaryWeekly;
 echo '</pre>';
 
 echo "Hello";
