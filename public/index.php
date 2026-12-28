@@ -1,5 +1,6 @@
 <?php
 
+
 use EsJournalingAi\ai\FakeSummaryClient;
 use EsJournalingAi\controllers\JournalController;
 use EsJournalingAi\database\Connection;
@@ -20,6 +21,7 @@ $fakeSummaryClient = new FakeSummaryClient();
 $journalService = new JournalService($journalRepository, $fakeSummaryClient);
 $helpers = new Helpers();
 $journalController = new JournalController($journalService, $helpers);
+
 
 $summaryWeekly = $journalController->weeklySummary();
 

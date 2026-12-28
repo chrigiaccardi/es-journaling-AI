@@ -17,7 +17,7 @@ class JournalController{
 
         $data = $this->helpers->readJsonInput();
 
-        if (!$data) {
+        if (!is_array($data)) {
             $this->helpers->sendJson(['error' => 'Corpo vuoto o json malformato', 400]);
         }
 

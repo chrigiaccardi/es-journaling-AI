@@ -2,6 +2,8 @@
 
 namespace EsJournalingAi\exceptions;
 
-class AppException{
-    
+use Exception;
+
+abstract class AppException extends Exception{
+    abstract public function getStatusCode(): int;
 }

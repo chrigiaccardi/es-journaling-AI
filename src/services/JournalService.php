@@ -3,9 +3,10 @@
 namespace EsJournalingAi\services;
 
 use EsJournalingAi\ai\SummaryInterface;
+use EsJournalingAi\exceptions\AiServiceException;
+use EsJournalingAi\exceptions\EntriesNotFoundException;
+use EsJournalingAi\exceptions\InvalidInputException;
 use EsJournalingAi\repositories\JournalRepository;
-use InvalidArgumentException;
-use Exception;
 
 class JournalService{
     private const MAX_PROMPT_CHARS = 4000;
@@ -26,7 +27,7 @@ class JournalService{
 
     private function validateDateRange(string $startDate, string $endDate):void { 
         if ($startDate > $endDate) {
-            throw new InvalidArgumentException("La data di fine impostata è minore rispetto alla data di inizio.", 422);
+            throw new InvalidInputException("La data di fine è antecedente rispetto alla data di inizio.");
         }
     }
 
@@ -42,11 +43,11 @@ class JournalService{
         }
 
         if (!$resultDate || !checkdate($month, $day, $year)) {
-            throw new InvalidArgumentException("La data che è stata inserita non esiste o ha formato non corretto", 422);
+            throw new InvalidInputException("La data che è stata inserita non esiste o ha formato non corretto");
         }
     }
 
-    public function generateWeeklySummaryForUser(int $userId, string $startDate, string $endDate){
+    public function generateWeeklySummaryForUser(int $userId, string $startDate, string $endDate): string {
         $this->validateDate($startDate);
         $this->validateDate($endDate);
         $this->validateDateRange($startDate, $endDate);
@@ -54,7 +55,7 @@ class JournalService{
         $entries = $this->journalRepository->getUserEntriesInRange($userId, $startDate, $endDate);
 
         if (!$entries) {
-            throw new Exception("Nessun diario trovato per il periodo richiesto", 404);
+            throw new EntriesNotFoundException("Nessun diario trovato per il periodo richiesto");
         }
 
         $dailyBlocks = array_map(fn($entry) => "data: " . $entry['data'] . ",\ntesto: " . $entry['testo'] . ".", $entries);
@@ -82,8 +83,8 @@ class JournalService{
 
         $responseClient = $this->summaryAI->summaryEntries(self::SYSTEM_PROMPT, $userPrompt);
 
-        if (!trim($responseClient) || '') {
-            throw new Exception("Nessuna risposta da parte del client", 502);
+        if (!trim($responseClient) || ' ') {
+            throw new AiServiceException("Nessuna risposta da parte del modello AI");
         }
 
         $summaryId = $this->journalRepository->saveWeeklySummary($userId, $startDate, $endDate, $responseClient);

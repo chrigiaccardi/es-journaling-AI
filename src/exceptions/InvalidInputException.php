@@ -2,4 +2,8 @@
 
 namespace EsJournalingAi\exceptions;
 
-class InvalidInputException {}
+class InvalidInputException extends AppException{
+      public function getStatusCode(): int {
+        return 422;
+    }
+}

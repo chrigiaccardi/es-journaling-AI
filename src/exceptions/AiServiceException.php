@@ -2,6 +2,8 @@
 
 namespace EsJournalingAi\exceptions;
 
-class AiServiceException{
-    
+class AiServiceException extends AppException{
+      public function getStatusCode(): int {
+        return 502;
+    }
 }
