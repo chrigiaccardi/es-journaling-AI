@@ -9,24 +9,24 @@ use EsJournalingAi\repositories\JournalRepository;
 use EsJournalingAi\services\JournalService;
 
 require_once __DIR__ . '/../vendor/autoload.php';
-
-$config = require __DIR__ . "/../src/config/config.php";
-
-$connection = new Connection($config);
-
-$pdo = $connection->getConnection();
-
-$journalRepository = new JournalRepository($pdo);
-$fakeSummaryClient = new FakeSummaryClient();
-$journalService = new JournalService($journalRepository, $fakeSummaryClient);
 $helpers = new Helpers();
-$journalController = new JournalController($journalService, $helpers);
+try {
+    $config = require __DIR__ . "/../src/config/config.php";
+    $connection = new Connection($config);
+    $pdo = $connection->getConnection();
+
+    $journalRepository = new JournalRepository($pdo);
+    $fakeSummaryClient = new FakeSummaryClient();
+    $journalService = new JournalService($journalRepository, $fakeSummaryClient);
+    $journalController = new JournalController($journalService, $helpers);
+
+    $journalController->weeklySummary();
+
+} catch (Throwable $e) {
+    error_log('[Index] ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    $helpers->sendJson(['error' => 'Errore del server, rirpova più tardi'], 500);
+    
+}
 
 
-$summaryWeekly = $journalController->weeklySummary();
 
-echo '<pre>';
-echo $summaryWeekly;
-echo '</pre>';
-
-echo "Hello";

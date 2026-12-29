@@ -55,7 +55,7 @@ class JournalService{
         $entries = $this->journalRepository->getUserEntriesInRange($userId, $startDate, $endDate);
 
         if (!$entries) {
-            throw new EntriesNotFoundException("Nessun diario trovato per il periodo richiesto");
+            throw new EntriesNotFoundException("Nessun diario trovato");
         }
 
         $dailyBlocks = array_map(fn($entry) => "data: " . $entry['data'] . ",\ntesto: " . $entry['testo'] . ".", $entries);

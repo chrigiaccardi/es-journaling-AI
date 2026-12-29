@@ -41,9 +41,6 @@ class JournalController{
             $messageError = $error->getMessage();
             $statusCodeError = $error->getStatusCode();
             $this->helpers->sendJson(['error' => $messageError], $statusCodeError);
-        } catch(Throwable $error){
-            $statusCodeError = $error->getCode();
-            $this->helpers->sendJson(['error' => 'Errore generico'], 422);
-        }
+        } 
     }
 }
