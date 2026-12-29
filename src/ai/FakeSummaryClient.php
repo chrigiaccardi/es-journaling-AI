@@ -11,6 +11,6 @@ class FakeSummaryClient implements SummaryInterface{
         Ho ricevuto $caratteriSystem caratteri per il prompt di sistema e $caratteriUser per il prompt user.
         EOT;
 
-        return $testo;
+        return '';
     }
 }

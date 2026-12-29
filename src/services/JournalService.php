@@ -83,7 +83,7 @@ class JournalService{
 
         $responseClient = $this->summaryAI->summaryEntries(self::SYSTEM_PROMPT, $userPrompt);
 
-        if (!trim($responseClient) || ' ') {
+        if (trim($responseClient) === '') {
             throw new AiServiceException("Nessuna risposta da parte del modello AI");
         }
 

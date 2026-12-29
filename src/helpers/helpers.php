@@ -10,7 +10,7 @@ class Helpers{
         exit;
     }
 
-    function readJsonInput(): array {
+    function readJsonInput(): ?array {
         $data = json_decode(file_get_contents('php://input'), true);
         return $data;
     }

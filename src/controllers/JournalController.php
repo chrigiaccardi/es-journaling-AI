@@ -4,12 +4,9 @@ declare(strict_types = 1);
 
 namespace EsJournalingAi\controllers;
 
-use EsJournalingAi\exceptions\AiServiceException;
-use EsJournalingAi\exceptions\EntriesNotFoundException;
-use EsJournalingAi\exceptions\InvalidInputException;
+use EsJournalingAi\exceptions\AppException;
 use EsJournalingAi\helpers\Helpers;
 use EsJournalingAi\services\JournalService;
-use InvalidArgumentException;
 use Throwable;
 
 class JournalController{
@@ -40,20 +37,13 @@ class JournalController{
             $summaryResponseClient = $this->journal_service->generateWeeklySummaryForUser($data['userId'],$data['startDate'],$data['endDate']);
 
             $this->helpers->sendJson($summaryResponseClient);
-        } catch (AiServiceException $error) {
+        } catch (AppException $error) {
             $messageError = $error->getMessage();
-            $statusCodeError = $error->getCode();
-            $this->helpers->sendJson(['error' => $messageError], $statusCodeError);
-        } catch(EntriesNotFoundException $error){
-            $messageError = $error->getMessage();
-            $statusCodeError = $error->getCode();
-            $this->helpers->sendJson(['error' => $messageError], $statusCodeError);
-        } catch(InvalidInputException $error){
-            $messageError = $error->getMessage();
-            $statusCodeError = $error->getCode();
+            $statusCodeError = $error->getStatusCode();
             $this->helpers->sendJson(['error' => $messageError], $statusCodeError);
         } catch(Throwable $error){
-            $this->helpers->sendJson(['error' => 'Errore generico riscontrato'], 422);
+            $statusCodeError = $error->getCode();
+            $this->helpers->sendJson(['error' => 'Errore generico'], 422);
         }
     }
 }
