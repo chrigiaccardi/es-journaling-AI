@@ -9,6 +9,11 @@ use EsJournalingAi\repositories\JournalRepository;
 use EsJournalingAi\services\JournalService;
 
 require_once __DIR__ . '/../vendor/autoload.php';
+
+
+$method = $_SERVER['REQUEST_METHOD'];
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
 $helpers = new Helpers();
 try {
     $config = require __DIR__ . "/../src/config/config.php";
@@ -19,8 +24,7 @@ try {
     $fakeSummaryClient = new FakeSummaryClient();
     $journalService = new JournalService($journalRepository, $fakeSummaryClient);
     $journalController = new JournalController($journalService, $helpers);
-
-    $journalController->weeklySummary();
+    require __DIR__ . "/../src/routes/Routes.php";
 
 } catch (Throwable $e) {
     error_log('[Index] ' . get_class($e) . ': ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());

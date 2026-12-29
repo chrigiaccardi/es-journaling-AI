@@ -7,7 +7,6 @@ namespace EsJournalingAi\controllers;
 use EsJournalingAi\exceptions\AppException;
 use EsJournalingAi\helpers\Helpers;
 use EsJournalingAi\services\JournalService;
-use Throwable;
 
 class JournalController{
 
